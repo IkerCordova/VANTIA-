@@ -149,3 +149,4 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;heigh
 @media(min-aspect-ratio:1/1) and (max-width:960px){#paradas button:nth-child(n){left:var(--k)}}
 @media(max-width:400px){#b-sonido{padding-inline:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}#b-auto{display:none}}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:5/4){#inicio .texto>p{max-width:39vw}}
