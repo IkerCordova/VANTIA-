@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es-MX" data-tono="noche" class="arriba primera">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VANTIA, un día en su negocio</title>
+<meta name="claude:search" content="Sitio inmersivo en 3D de VANTIA, agencia de experiencias digitales. El visitante escribe el nombre de su negocio, elige giro y color, y recorre un día completo en una cuadra a escala: rebranding, sitio web, Google Maps, contenido, publicidad, menú QR, chatbot y automatización. Incluye playlist, calidad 4K, 46 servicios en seis áreas, armador de lista y contacto por WhatsApp.">
+<meta name="description" content="VANTIA es una agencia de experiencias digitales: marca, sitios web, redes, publicidad, menús QR e inteligencia artificial. Pongan el nombre de su negocio y recorran un día completo.">
+<meta property="og:title" content="VANTIA, un día en su negocio">
+<meta property="og:description" content="Pongan el nombre de su negocio y vean marca, sitio, redes, publicidad y chatbots trabajando de la mañana a la noche.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ikercordova.github.io/VANTIA-/">
+<meta property="og:image" content="https://ikercordova.github.io/VANTIA-/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una cuadra a escala de noche, con el letrero Su negocio encendido y un celular con las reservaciones del día">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+</head>
+<body>
+<a class="salto" href="#servicios">Ir a servicios y precios</a>
+<canvas id="lienzo" aria-hidden="true"></canvas>
+<div id="velo" aria-hidden="true"></div>
+<nav id="rotulos" aria-label="Áreas de trabajo"></nav>
+
+<header id="barra">
+  <a class="marca" href="#inicio" aria-label="VANTIA, ir al inicio"><svg viewBox="0 0 310 195" aria-hidden="true"><use href="#v"/></svg><b>VANTIA</b></a>
+  <span id="reloj" role="timer" aria-label="Hora del recorrido">05:30</span>
+  <div class="mandos">
+    <a href="#servicios" class="liga">Servicios</a>
+    <span id="musica"><button type="button" id="b-sonido" aria-pressed="false" aria-label="Música"><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span id="pista">Música</span></button><button type="button" id="b-sigue" aria-label="Siguiente canción" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l8 6-8 6zM11.5 2H14v12h-2.5z" fill="currentColor"/></svg></button></span>
+    <button type="button" id="b-calidad" aria-pressed="false">Calidad 4K</button>
+    <button type="button" id="b-pantalla" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6.5V2h4.5M11.5 2H16v4.5M16 11.5V16h-4.5M6.5 16H2v-4.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+    <a class="boton lleno" data-wa="hola" href="https://wa.me/523111390156">WhatsApp</a>
+  </div>
+</header>
+
+<main id="viaje">
+  <section class="hora" id="inicio" data-tono="noche"><div class="cuadro"><div class="texto">
+    <h1>Que los encuentren, les escriban y les compren.</h1>
+    <p>VANTIA es una agencia de experiencias digitales: marca, web, redes, publicidad e inteligencia artificial. Pongan el nombre de su negocio y recorran un día completo.</p>
+    <form id="ficha" autocomplete="off">
+      <label for="nombre">Nombre de su negocio</label>
+      <input id="nombre" name="nombre" type="text" maxlength="28" placeholder="Escríbanlo aquí" enterkeyhint="go">
+      <fieldset><legend>Giro</legend><div class="opciones" id="giros"></div></fieldset>
+      <fieldset><legend>Color</legend><div class="opciones colores" id="colores"></div></fieldset>
+      <div class="entrar"><button class="boton lleno grande" type="submit">Abrir el negocio</button><button type="button" id="b-callado">Entrar sin música</button></div>
+    </form>
+  </div></div></section>
+
+  <section class="hora" id="h07" data-tono="dia"><div class="cuadro"><div class="texto">
+    <h2>El mismo local, con su marca puesta.</h2>
+    <p>Rebranding completo: logotipo, colores, letrero, empaque, tarjetas y uniformes. Muevan la barra y comparen.</p>
+    <div class="deslizador"><input type="range" id="d-marca" min="0" max="100" value="0" aria-label="Antes y después de la marca"><span>Antes</span><span>Después</span></div>
+    <p class="precio"><b>Logotipo</b> desde $2,999. <b>Identidad visual</b> en $5,999. <b>Sistema de marca</b> desde $11,999.</p>
+  </div></div></section>
+
+  <section class="hora" id="h09" data-tono="dia"><div class="cuadro"><div class="texto">
+    <h2>Abren, y alguien ya los está buscando.</h2>
+    <p>Busca en su celular antes de salir de casa. Un sitio rápido le dice qué venden, dónde están y a qué hora abren, y lo lleva a WhatsApp o al mapa.</p>
+    <p class="precio"><b>Sitio web</b> desde $6,999, con dominio y hospedaje por 12 meses. <b>Tiendas en línea</b> y <b>reservas</b>, por cotización.</p>
+  </div></div></section>
+
+  <section class="hora" id="h10" data-tono="dia"><div class="cuadro"><div class="texto">
+    <h2>«Cerca de mí» debería llevar a su puerta.</h2>
+    <p>Dejamos su ficha de Google completa: fotos, horarios, <span data-lista>menú</span> y reseñas contestadas. Con una tarjeta NFC, el cliente deja la suya en un toque.</p>
+    <div class="prueba"><button type="button" class="boton" id="b-nfc">Acercar la tarjeta</button><span id="r-nfc" role="status">La reseña aparece en su ficha.</span></div>
+    <p class="precio"><b>Google Maps</b>, <b>SEO local</b>, <b>reseñas con IA</b> y <b>tarjetas NFC</b> se cotizan según su negocio.</p>
+  </div></div></section>
+
+  <section class="hora" id="h12" data-tono="dia"><div class="cuadro"><div class="texto">
+    <h2>La primera visita es en una foto.</h2>
+    <p>Vamos a su negocio, hacemos la sesión y con ese material armamos sus publicaciones, sus reels, su <span data-lista>menú</span> y su sitio.</p>
+    <div class="prueba"><button type="button" class="boton" id="b-foto">Tomar la foto</button><button type="button" class="boton" id="b-reel">Grabar un reel</button><span id="r-foto" role="status"></span></div>
+    <p class="precio"><b>Fotografía</b> y <b>publicaciones</b> desde $1,499. <b>Manejo de redes</b> desde $3,900 al mes. <b>8 reels y 12 diseños</b>, $4,500 al mes.</p>
+  </div></div></section>
+
+  <section class="hora" id="h13" data-tono="dia"><div class="cuadro"><div class="texto">
+    <h2>Una campaña que se ve en la calle y en el celular.</h2>
+    <p>La misma idea en espectacular, flyer, historia y anuncio. Muevan el alcance y vean a cuánta gente de la zona le aparece.</p>
+    <div class="deslizador"><input type="range" id="d-alcance" min="0" max="100" value="55" aria-label="Alcance del anuncio"><span>Su cuadra</span><span>Toda la zona</span></div>
+    <p class="precio"><b>Flyers</b> desde $599. <b>Campaña gráfica</b>, $2,999. <b>Anuncios en Instagram y Facebook</b>, por cotización; la inversión va aparte.</p>
+  </div></div></section>
+
+  <section class="hora" id="h15" data-tono="dia"><div class="cuadro"><div class="texto">
+    <h2>Cambia un precio y nadie reimprime nada.</h2>
+    <p>El cliente escanea el código y ve su <span data-lista>menú</span> en el celular, con fotos y precios al día. Pruébenlo:</p>
+    <div class="prueba"><span class="contador"><button type="button" id="b-menos" aria-label="Bajar el precio">−</button><output id="r-precio">$129</output><button type="button" id="b-mas" aria-label="Subir el precio">+</button></span><span id="r-item">Tacos de camarón</span></div>
+    <p class="precio"><b>Menú digital QR</b> desde $2,999. <b>Tarjeta de lealtad</b> en el celular, por cotización.</p>
+  </div></div></section>
+
+  <section class="hora" id="h18" data-tono="dia"><div class="cuadro"><div class="texto">
+    <h2>Todos escriben a la misma hora.</h2>
+    <p>Horario, ubicación, precios, si hay lugar. El chatbot contesta lo que se repite, toma pedidos o citas y les pasa la conversación cuando hace falta una persona.</p>
+    <p class="precio"><b>WhatsApp Business listo</b> en $1,999. <b>Chatbot con flujos</b> desde $6,999; la plataforma tiene un costo mensual aparte.</p>
+  </div></div></section>
+
+  <section class="hora" id="h21" data-tono="noche"><div class="cuadro"><div class="texto">
+    <h2>Lo que piden queda anotado solo.</h2>
+    <p>Su sitio, su <span data-lista>menú</span>, su chat y su caja se conectan. Pedidos, citas y ventas llegan a su panel, y el cliente recibe su recordatorio.</p>
+    <p class="precio"><b>IA y automatizaciones</b> desde $14,999. <b>Panel de ventas</b> y <b>sistema de cobro</b>, por cotización.</p>
+  </div></div></section>
+
+  <section class="hora" id="h23" data-tono="noche"><div class="cuadro"><div class="texto">
+    <h2>Ustedes cierran. Su página y su chat, no.</h2>
+    <p>A las 23:14 alguien pregunta por mañana y recibe respuesta. Cuando abran, ese mensaje ya está contestado.</p>
+  </div></div></section>
+
+  <section class="hora" id="base" data-tono="noche"><div class="cuadro"><div class="texto">
+    <h2>Toda la cuadra está parada sobre una V.</h2>
+    <p>Eso hace VANTIA: la base digital, en seis áreas y con un solo equipo. El negocio de arriba lo ponen ustedes.</p>
+    <div class="prueba"><a class="boton lleno grande" data-wa="plan" href="https://wa.me/523111390156">Hablemos de <span data-nombre>su negocio</span></a><a class="boton" href="#servicios">Ver los servicios</a></div>
+    <p class="compartir"><button type="button" id="b-enlace">Copiar el enlace con este negocio</button> <span id="r-enlace" role="status"></span></p>
+  </div></div></section>
+</main>
+
+<nav id="dia" aria-label="Horas del recorrido">
+  <button type="button" id="b-auto" aria-pressed="false">Recorrido automático</button>
+  <div class="linea"><i id="avance"></i><div id="paradas"></div></div>
+</nav>
+<p id="nota">Los productos, reseñas, mensajes y pedidos son ejemplos.</p>
+
+<div id="resto">
+  <section class="banda" id="servicios">
+    <div class="cabeza"><h2>Todo lo que hacemos por su negocio</h2>
+    <p class="bajada">Marquen lo que les interesa y mándennos la lista. Los precios son de inicio, en pesos mexicanos; lo demás se cotiza según el alcance.</p></div>
+    <nav class="indice" id="indice" aria-label="Áreas"></nav>
+    <div id="areas"></div>
+    <div id="lista" role="status" hidden><p><b id="l-cuenta"></b><span id="l-suma"></span></p><button type="button" id="l-vaciar">Vaciar</button><a class="boton lleno" id="l-enviar" href="https://wa.me/523111390156">Enviar por WhatsApp</a></div>
+  </section>
+  <section class="banda negra" id="paquetes">
+    <h2>Tres formas de empezar completo</h2>
+    <div class="paquetes" id="lista-paquetes"></div>
+  </section>
+  <section class="banda" id="mensual">
+    <h2>Y para seguir cada mes</h2>
+    <ul id="lista-mensual"></ul>
+  </section>
+  <section class="banda gris" id="proceso">
+    <h2>Cómo trabajamos</h2>
+    <ol id="lista-pasos"></ol>
+  </section>
+  <footer class="banda negra" id="contacto">
+    <div class="cierre">
+      <h2>¿Qué hora del día les cuesta más?</h2>
+      <p>Cuéntennos dónde se les va el tiempo o la venta y empezamos por ahí.</p>
+      <div class="prueba"><a class="boton lleno grande" data-wa="plan" href="https://wa.me/523111390156">Escribir por WhatsApp</a><a class="boton grande" id="b-formulario" href="https://ikercordova.github.io/VANTIAFORUMULARIO/">Llenar el formulario</a></div>
+    </div>
+    <div class="pie">
+      <svg viewBox="0 0 310 195" role="img" aria-label="VANTIA"><use href="#v"/></svg>
+      <p>311 139 0156<br><a href="mailto:vantiamex@gmail.com">vantiamex@gmail.com</a><br>Tepic, Nayarit</p>
+      <p><a href="https://ikercordova.github.io/vantia-catalogo/">Catálogo de servicios y precios</a><br><a href="#inicio">Volver a las 05:30</a><br><a href="musica/licencias.html">Música en dominio público</a></p>
+    </div>
+  </footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="v" viewBox="0 0 310 195"><path fill="currentColor" d="M0 0H74C100 0 114 10 124 29L155.5 89.8L187 28C197 8 214 0 236 0H310L264.2 89.8H155.5L208.5 195H139C113 195 97 188 85.5 166.8Z"/></symbol></svg>
+<div id="carga" role="status"><span id="carga-t">Construyendo la cuadra</span><i><b id="carga-b"></b></i></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
